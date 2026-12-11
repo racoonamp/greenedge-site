@@ -654,7 +654,8 @@
       "A GreenEdge user copied it from greenedge.day/guide and is about to ask you how to use the app. Answer like a " +
       "friendly help desk: use only what's in this guide, keep answers short and point to where things are in the app " +
       "(for example Settings › Reminders). If the guide doesn't cover something, say so rather than guess, and suggest " +
-      "emailing support at greenedgeapp@gmail.com. The guide follows.\n\n---\n\n";
+      "emailing support at greenedgeapp@gmail.com. If no question comes with this guide, don't summarise it: just reply " +
+      "with one short line saying you've read the GreenEdge guide, and ask what they'd like help with. The guide follows.\n\n---\n\n";
     var text = intro + document.getElementById('top').innerText + '\n\n' + document.getElementById('guide').innerText;
     navigator.clipboard.writeText(text).then(function () { button.textContent = 'Copied'; });
   });
