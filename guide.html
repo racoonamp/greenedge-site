@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GreenEdge user guide</title>
+<style>
+  :root { --text: #1c1c1e; --muted: #6c6c70; --bg: #f2f2f7; --card: #ffffff; --accent: #1f8a5b; }
+  @media (prefers-color-scheme: dark) {
+    :root { --text: #f2f2f7; --muted: #aeaeb2; --bg: #000000; --card: #1c1c1e; --accent: #3ccb7f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 40px 16px 64px; }
+  .card { background: var(--card); border-radius: 20px; padding: 28px 24px; margin-bottom: 16px; }
+  h1 { font: 700 30px/1.2 ui-rounded, -apple-system, sans-serif; margin: 0 0 4px; }
+  h2 { font: 600 19px/1.3 ui-rounded, -apple-system, sans-serif; margin: 0 0 8px; }
+  p { margin: 0 0 10px; }
+  .muted { color: var(--muted); }
+  a { color: var(--accent); }
+
+  /* Style (21 November 2026): the three colours along the top, a green hero, lifted cards, and pages
+     broken into pieces that are easy to scan on a phone. */
+  :root { --edge: rgba(0, 0, 0, 0.05); --shadow: rgba(0, 0, 0, 0.07); --rule: rgba(60, 60, 67, 0.14);
+          --glow: color-mix(in srgb, #2fb36b 14%, transparent); --g: #2fb36b; --y: #eaa900; --r: #e8474c;
+          --tint: color-mix(in srgb, #2fb36b 9%, var(--card)); --badge: color-mix(in srgb, #2fb36b 14%, var(--card));
+          --hero-a: #ecf9f1; --hero-b: #d4f0df; --hero-ink: #0b2a1b; --hero-soft: #14261c;
+          --hero-chip: rgba(13, 59, 38, 0.07); --hero-btn: #17734b; --hero-btn-ink: #fff; --hero-shade: rgba(31, 138, 91, 0.35); }
+  @media (prefers-color-scheme: dark) {
+    :root { --edge: rgba(255, 255, 255, 0.08); --shadow: transparent; --rule: rgba(255, 255, 255, 0.12);
+            --glow: color-mix(in srgb, #3ccb7f 12%, transparent); --tint: color-mix(in srgb, #3ccb7f 10%, var(--card));
+            --badge: color-mix(in srgb, #3ccb7f 18%, var(--card)); --hero-a: #1c8a57; --hero-b: #0b3f29;
+            --hero-ink: #fff; --hero-soft: rgba(255, 255, 255, 0.88); --hero-chip: rgba(255, 255, 255, 0.14);
+            --hero-btn: #fff; --hero-btn-ink: #0f5c3b; --hero-shade: rgba(0, 0, 0, 0.6); }
+  }
+  html { -webkit-text-size-adjust: 100%; }
+  body { -webkit-font-smoothing: antialiased; overflow-x: hidden;
+         background: radial-gradient(1100px 480px at 50% -160px, var(--glow), transparent 72%) no-repeat, var(--bg); }
+  body::before { content: ""; display: block; height: 4px;
+                 background: linear-gradient(90deg, var(--g) 0 33.4%, var(--y) 33.4% 66.7%, var(--r) 66.7%); }
+  h1 { letter-spacing: -0.02em; text-wrap: balance; }
+  h2 { letter-spacing: -0.005em; text-wrap: balance; }
+  h3 { font: 600 17px/1.3 ui-rounded, -apple-system, sans-serif; margin: 0 0 4px; }
+  p, li { text-wrap: pretty; }
+  a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  .card { box-shadow: 0 0 0 1px var(--edge), 0 12px 32px -16px var(--shadow); }
+  .card.tint { background: var(--tint); }
+  .shots img { box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.4); }
+
+  /* The small name at the top of the inner pages */
+  .brand { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 18px; color: inherit; text-decoration: none;
+           font: 700 18px/1.2 ui-rounded, -apple-system, sans-serif; }
+  .brand img { width: 36px; height: 36px; border-radius: 9px; box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.25); }
+  .brand span { color: var(--muted); font-weight: 500; font-size: 15px; margin-left: 2px; }
+
+  /* The green band at the top of the home and why pages */
+  .band { position: relative; overflow: hidden; color: var(--hero-ink); border-radius: 28px; padding: 34px 32px 32px;
+          background: linear-gradient(150deg, var(--hero-a), var(--hero-b)); margin: 0 0 16px;
+          box-shadow: 0 0 0 1px var(--edge), 0 18px 40px -24px var(--hero-shade); display: grid; gap: 28px;
+          grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .band a { color: inherit; }
+  .band .who { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; text-decoration: none; }
+  .band .who img { width: 52px; height: 52px; border-radius: 12px; box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.5); }
+  .band .who b { display: block; font: 700 19px/1.2 ui-rounded, -apple-system, sans-serif; }
+  .band .who small { display: block; font-size: 14px; color: var(--hero-soft); }
+  .band h1 { color: var(--hero-ink); margin-bottom: 12px; }
+  .band .lead { color: var(--hero-soft); margin-bottom: 0; }
+  .band .store { background: var(--hero-btn); color: var(--hero-btn-ink); border: 0; margin-top: 22px; }
+  .band .note { font-size: 14px; color: var(--hero-soft); margin: 8px 0 0; }
+  .band .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .band .legend span { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600;
+                       padding: 5px 11px 5px 8px; border-radius: 999px; background: var(--hero-chip); }
+  .band .legend i { width: 12px; height: 12px; border-radius: 4px; }
+  .year { display: grid; grid-template-columns: repeat(7, 18px); gap: 5px; padding: 14px;
+          border-radius: 18px; background: var(--hero-chip); }
+  .year i { width: 18px; height: 18px; border-radius: 5px; }
+  .g { background: var(--g); } .y { background: var(--y); } .r { background: var(--r); }
+  .year .n { background: var(--hero-chip); }
+
+  /* Points with a coloured mark instead of a bullet */
+  .points { list-style: none; padding: 0; margin: 14px 0; display: grid; gap: 12px; }
+  .points li { position: relative; padding-left: 26px; margin: 0; }
+  .points li::before { content: ""; position: absolute; left: 0; top: 0.42em; width: 12px; height: 12px;
+                       border-radius: 4px; background: var(--g); }
+  .points li.y::before { background: var(--y); } .points li.r::before { background: var(--r); }
+  .points li.y, .points li.r, .points li.g { background: none; }
+  .points strong { display: block; }
+
+  /* Feature cards */
+  .badge { width: 40px; height: 40px; border-radius: 12px; background: var(--badge); color: var(--accent);
+           display: grid; place-items: center; margin-bottom: 14px; }
+  .badge svg { width: 22px; height: 22px; }
+  .eyebrow { display: inline-block; font: 700 12px/1 ui-rounded, -apple-system, sans-serif; letter-spacing: 0.08em;
+             text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+
+  /* A quote */
+  .quote { margin: 4px 0 16px; padding: 4px 0 4px 18px; border-left: 4px solid var(--g);
+           font: 500 20px/1.45 ui-rounded, -apple-system, sans-serif; }
+
+  /* Questions that open */
+  .faq { display: grid; gap: 10px; margin: 16px 0; }
+  .faq details { background: var(--card); border-radius: 18px; box-shadow: 0 0 0 1px var(--edge), 0 12px 32px -16px var(--shadow); }
+  .faq summary { list-style: none; cursor: pointer; padding: 18px 52px 18px 22px; position: relative;
+                 font: 600 17px/1.35 ui-rounded, -apple-system, sans-serif; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: ""; position: absolute; right: 22px; top: 50%; width: 9px; height: 9px; margin-top: -7px;
+                        border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg);
+                        transition: transform 0.2s; }
+  .faq details[open] summary::after { transform: rotate(225deg); margin-top: -2px; }
+  .faq details > div { padding: 0 22px 18px; }
+  .faq details > div p:last-child { margin-bottom: 0; }
+
+  /* Cards side by side on a computer */
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .pair .card { margin: 0; }
+
+  footer { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 15px; color: var(--muted);
+           display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: baseline; }
+  footer a { margin-right: 0; color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); text-decoration: underline; }
+  footer span { margin-left: auto; }
+
+  @media (max-width: 640px) {
+    body { font-size: 16px; line-height: 1.6; }
+    main { padding-top: 22px; }
+    .card { padding: 22px 20px; border-radius: 22px; }
+    .band { grid-template-columns: 1fr; padding: 26px 22px 24px; border-radius: 24px; gap: 20px; }
+    .band .lead { font-size: 17px; }
+    .year { grid-template-columns: repeat(14, 1fr); gap: 4px; padding: 10px; }
+    .year i { width: auto; height: auto; aspect-ratio: 1; border-radius: 4px; }
+    .quote { font-size: 18px; }
+    footer span { margin-left: 0; }
+  }
+
+  /* The guide: contents, the box for asking an AI, and the copy button */
+  .toc ol { margin: 8px 0 0; padding-left: 22px; }
+  .toc li { margin: 4px 0; }
+  .toc li ol { margin: 4px 0 6px; font-size: 15px; }
+  .copy { font: 600 17px/1 ui-rounded, -apple-system, sans-serif; color: #fff; background: var(--accent); border: 0;
+          border-radius: 12px; padding: 13px 20px; min-height: 44px; cursor: pointer; margin: 4px 0 12px; }
+  .copy:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+  .card h3 { margin-top: 18px; }
+  .card ol, .card ul { padding-left: 22px; margin: 0 0 10px; }
+  .card li { margin: 4px 0; }
+  .path { white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <a class="brand" href="index.html"><img src="img/icon-512.png" alt="">GreenEdge</a>
+
+  <div class="card" id="top">
+    <h1>GreenEdge user guide</h1>
+    <p class="muted">For GreenEdge 1.1 on iPhone.</p>
+  </div>
+
+  <section class="card tint" id="ask-ai" aria-labelledby="ask-ai-title">
+    <h2 id="ask-ai-title">Ask an AI about GreenEdge</h2>
+    <p>Got a question about GreenEdge? Copy this guide into Claude, ChatGPT or another AI app and ask it.</p>
+    <button type="button" class="copy" id="copy-guide">Copy the guide</button>
+    <p>Pasting this page's link works too, in AI apps that can read web pages.</p>
+    <p class="muted">This is general help with nothing about you in it; to ask about your own days, use Export for AI
+      in the app.</p>
+  </section>
+
+  <nav class="card" id="quick-answers" aria-labelledby="quick-answers-title">
+    <h2 id="quick-answers-title">Quick answers</h2>
+    <ul>
+      <li><a href="#new-iphone">Getting your days onto a new iPhone</a></li>
+      <li><a href="#reminder-missing">The reminder didn't arrive</a></li>
+      <li><a href="#change-rating">Changing a past day</a></li>
+      <li><a href="#cancel">Cancelling Premium</a></li>
+      <li><a href="#health-empty">Nothing showing in Health</a></li>
+      <li><a href="#apple-account">Changing Apple Account</a></li>
+    </ul>
+  </nav>
+
+  <nav class="card toc" id="contents" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#start">Getting started</a></li>
+      <li><a href="#rating">Rating your days</a>
+        <ol>
+          <li><a href="#change-rating">Changing a past day</a></li>
+        </ol></li>
+      <li><a href="#calendar">Calendar tab</a></li>
+      <li><a href="#summary">Summary tab</a></li>
+      <li><a href="#scores">Scores</a></li>
+      <li><a href="#insights">Insights tab (Premium)</a></li>
+      <li><a href="#health">Health tab (Premium)</a>
+        <ol>
+          <li><a href="#health-empty">Nothing showing in Health</a></li>
+        </ol></li>
+      <li><a href="#trackers">Trackers</a>
+</li>
+      <li><a href="#goals">Goals</a></li>
+      <li><a href="#reminders">Reminders</a>
+        <ol>
+          <li><a href="#reminder-missing">The reminder didn't arrive</a></li>
+        </ol></li>
+      <li><a href="#display">Display settings</a></li>
+      <li><a href="#health-settings">Apple Health settings</a></li>
+      <li><a href="#sync">Sync and iCloud</a>
+        <ol>
+          <li><a href="#new-iphone">A new iPhone</a></li>
+          <li><a href="#apple-account">Changing Apple Account</a></li>
+        </ol></li>
+      <li><a href="#your-data">Backups and spreadsheets</a></li>
+      <li><a href="#export-ai">Export for AI (Premium)</a></li>
+      <li><a href="#premium">GreenEdge Premium</a>
+        <ol>
+          <li><a href="#cancel">Cancelling Premium</a></li>
+        </ol></li>
+      <li><a href="#devices">iPad, Apple Watch and widgets</a></li>
+      <li><a href="#accessibility">Accessibility</a></li>
+      <li><a href="#privacy">Privacy</a></li>
+      <li><a href="#help">Getting help</a></li>
+    </ol>
+  </nav>
+
+  <div id="guide">
+
+  <section class="card" id="start">
+    <h2>Getting started</h2>
+    <p>GreenEdge is an iPhone app for rating each day green, yellow or red, and logging the habits around it, so over
+      time you can see what your good days have in common.</p>
+    <p>It's a personal tracker for everyday goals and habits. It isn't a medical or mental health tool. It doesn't
+      diagnose, treat or monitor any condition, and it isn't a substitute for professional help.</p>
+    <p>This guide is in the app too: Settings › Help and about › User guide.</p>
+
+    <h3 id="idea">The idea</h3>
+    <p>Big goals take months to show progress. GreenEdge asks a smaller question each evening: did you show up today
+      the way you want to? The day is the part you control, and over time the colours show the trend. For more, see
+      Settings › Help and about › Why GreenEdge?</p>
+
+    <h3 id="welcome">The welcome</h3>
+    <p>The first time you open GreenEdge, a short welcome offers to set up a tracker, a reminder and goals. All three
+      can be changed later in Settings. To see it again: Settings › Help and about › Show welcome again.</p>
+
+    <h3 id="tabs">The tabs</h3>
+    <p>Along the bottom, from left to right:</p>
+    <ul>
+      <li><strong>Calendar</strong>: your days, where you rate them. The app opens here.</li>
+      <li><strong>Summary</strong>: your colours and scores for a week, month, year or all time.</li>
+      <li><strong>Insights</strong> (Premium): your periods against your usual, and your trackers against your days.</li>
+      <li><strong>Health</strong> (Premium): your Apple Health data beside your days.</li>
+      <li><strong>Settings</strong>.</li>
+    </ul>
+    <p>Calendar and Summary are free, and so are trackers, goals, reminders, backups and everything in Settings.
+      Premium adds Insights, Health and Export for AI.</p>
+  </section>
+
+  <section class="card" id="rating">
+    <h2>Rating your days</h2>
+
+    <h3 id="colours">What the colours mean</h3>
+    <p>Each colour is your honest judgement of the day, against your own standards. There's no rulebook.</p>
+    <ul class="points">
+      <li class="g"><strong>Green: Good day</strong>You showed up the way you wanted to.</li>
+      <li class="y"><strong>Yellow: Not quite</strong>Something was off, but you held it together.</li>
+      <li class="r"><strong>Red: Setback</strong>Not the day you wanted, and tomorrow's a fresh start.</li>
+    </ul>
+    <p>A colour is about what you did that day, not how you felt: you can feel flat and still have a green day. More in
+      Settings › Help and about › About the colours.</p>
+
+    <h3 id="when-to-rate">Today, past days and blue days</h3>
+    <p>Tap any day up to today in the Calendar to rate it; days to come can't be rated. Blue marks a day waiting for a
+      colour: today until you rate it, and every unrated day since the first day you logged anything (a colour, a note
+      or a tracker). Days before that stay plain.</p>
+    <p>If today isn't rated, its panel comes up by itself the first time you open GreenEdge after 17:00 (or the time in
+      Settings › Reminders › Ask to rate from), once a day until midnight. Close it without choosing and today stays
+      blue. A Rate today button or the daily reminder opens it at any hour.</p>
+
+    <h3 id="change-rating">Changing a past day</h3>
+    <p>Open the day in the Calendar and tap another colour. To clear it, tap the colour already chosen. You can also
+      log trackers or change the note on any past day. If trackers set the colour, tapping any colour makes it yours
+      (see <a href="#rate-from-trackers">Rate days from trackers</a>).</p>
+
+    <h3 id="day-panel">The day's panel and notes</h3>
+    <p>A day's panel has the three colour tiles, then your trackers, then the note. Tap an option to log it and tap it
+      again to remove it; Pick one or Pick any says how many you can log. Tap Add a note, write a line or two and tap
+      Done; the first line shows in the Week view. Trackers and notes work whether or not the day has a colour.</p>
+  </section>
+
+  <section class="card" id="calendar">
+    <h2>Calendar tab</h2>
+    <ul>
+      <li><strong>Week</strong>: a row a day, with its colour, the options you logged and your note's first line.
+        Today has a ring; days to come are faded. A line above gives each colour's count, the net score, your streak and, once the week is over, Goal hit or Goal
+        missed.</li>
+      <li><strong>Month</strong>: a grid. The arrow at the end of a row opens that week.</li>
+      <li><strong>Year</strong>: twelve small months. Tap one to open it.</li>
+      <li><strong>All</strong>: every day since you started. The magnifiers show a week, a fortnight or a month to a
+        row; at a week to a row you can tap a day.</li>
+    </ul>
+    <p>Swipe or use the arrows to move, and Today to come back. The Calendar and Summary keep to the same period as
+      you switch tabs.</p>
+
+    <h3 id="streaks">Streaks</h3>
+    <p>Your green streak is green days in a row, shown with a flame when Settings › Display › Show streaks is on. A
+      yellow or red day ends it, and so does a past day left unrated. An unrated today doesn't break it.</p>
+
+    <h3 id="share-picture">Sharing a picture</h3>
+    <p>The Share button makes a picture of the period on screen, with colours only: no notes or trackers. Send it on
+      or save it to Photos; GreenEdge only asks to add the picture and can't see your photos.</p>
+  </section>
+
+  <section class="card" id="summary">
+    <h2>Summary tab</h2>
+    <p>Choose Week, Month, Year or All at the top, and swipe or use the arrows to move.</p>
+    <ul>
+      <li><strong>Overview</strong>: the net score; whether you hit your goal, once the period is over; a bar and
+        percentage for each colour; how many days you rated; and your trackers' Score and how many days you logged
+        each option.</li>
+      <li><strong>Running score</strong>: see <a href="#scores">Scores</a>.</li>
+      <li><strong>Breakdown</strong> (month, year or all time): the period by week, month, year or weekday, in % or
+        Days, as Stacked colours or Net. Tap a bar for details. By weekday names your best and toughest weekday once
+        each has three rated days.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="scores">
+    <h2>Scores</h2>
+    <p>The ⓘ button on Calendar and Summary explains these too.</p>
+    <ul>
+      <li><strong>Net score</strong>: green days − red days. Yellow and unrated days add nothing, so 4 green, 2 yellow
+        and 1 red make +3. A period counts from its start (or your first logged day) to its end (or today).
+        Percentages are of rated days, or of every day with Count unrated days on.</li>
+      <li><strong>Running score</strong>: the Summary card that draws the net score day by day, from 0 at the start
+        of each period: up 1 on a green day, flat on yellow or unrated, down 1 on red. Full screen shows one line from
+        your first logged day, over 7 days, 30 days, 12 months or All time; swipe it to go back in time. There, a month carries on from
+        the days before it.</li>
+      <li><strong>Tracker score</strong>: each day you log an option adds its score: good +1, neutral 0, not great −1.
+        Summary shows the total as Score. It never changes a day's colour unless
+        <a href="#rate-from-trackers">Rate days from trackers</a> is on.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="insights">
+    <h2>Insights tab (Premium)</h2>
+    <p>Insights has two pages, Compare and Trackers. Without Premium it shows what it would unlock, with See the plans.
+      The sparkles button opens <a href="#export-ai">Export for AI</a>.</p>
+
+    <h3 id="insights-compare">Compare</h3>
+    <p>For a Month, a Year or All time:</p>
+    <ul>
+      <li><strong>Compared with average</strong>: one week, month or year against your usual, which is all of them in
+        the period picked at the top taken together (with All, everything since your first day), as each colour's
+        share or the net score. A Month splits into weeks; pick Year or All to compare months. Periods less than half logged are left out of the average. Show each week
+        (or month, or year) lets you tap one to compare it.</li>
+      <li><strong>Best weeks</strong> (or months, or years): ranked by net score, with your average and goal as lines.</li>
+      <li><strong>Goal cards</strong> (goals on): how often you've hit each goal.</li>
+      <li><strong>Longest streaks</strong> (Show streaks on): your runs of three or more green days.</li>
+    </ul>
+
+    <h3 id="insights-trackers">Trackers</h3>
+    <p>Choose All trackers, compared by their scores, or one tracker, compared by its options (pills pick which). Cards
+      show a tally for each, with its change on the last period; a chart over time or by weekday; patterns; rankings
+      of your periods; and, for one tracker, a calendar of which options you logged each day.</p>
+
+    <h3 id="patterns">Patterns</h3>
+    <p>Patterns compare the colours on the day before, the day of, or the day after you logged an option with your
+      average day, for example "On Too much days, 91% were red (usually 24%)". One needs at least five rated days and
+      shows when it's 15 percentage points or more from your average. See all patterns lets you filter them. They
+      aren't shown for a week.</p>
+  </section>
+
+  <section class="card" id="health">
+    <h2>Health tab (Premium)</h2>
+    <p>The Health tab reads what's already in Apple Health, from a smart scale, Apple Watch, a ring or other apps, and
+      shows it beside your days. Nothing is entered in GreenEdge. Without Premium it shows what it would unlock.</p>
+    <p>Choose a section from the menu at the top, and tap Connect (or Connect all of Apple Health) to allow it. Choose
+      Month, Year or All (Body measurements has Year and All); after ten minutes or more away, the tab goes back to
+      All. Today isn't counted until it's over. Cards still waiting for data say what they need.</p>
+    <p>Patterns show what tends to happen together, not what causes what, and they aren't medical advice.</p>
+
+    <h3 id="health-cards">What each section compares</h3>
+    <ul>
+      <li><strong>Weight</strong>: the average change from one morning to the next after each colour of day, counting
+        only days weighed both mornings; and across whole weeks or months, from the first weigh-in to the morning
+        after, by net score, goal and option. Needs weigh-ins on the morning of a rated day and the next.</li>
+      <li><strong>Sleep</strong>: time asleep the night before and after each colour of day, and the night after days with each option.</li>
+      <li><strong>Activity, Food and Mindfulness</strong>: steps, exercise minutes, calories eaten or mindful minutes
+        on each colour of day, and with and without each option.</li>
+      <li><strong>Heart</strong>: resting heart rate and HRV on the day and the day after, by colour and option. Needs
+        an Apple Watch, Oura, Whoop or similar.</li>
+      <li><strong>Body measurements</strong>: the change in waist and body fat across each month, greener months
+        against the rest, and by option. Needs two readings in a month.</li>
+      <li><strong>Cycle</strong>: your colours and options in each phase, estimated from period dates. Only complete cycles
+        of a usual length count.</li>
+    </ul>
+
+    <h3 id="health-empty">Nothing showing in Health</h3>
+    <ol>
+      <li>Check the section is connected, in the Health tab or Settings › Apple Health › Data to read. The switches are
+        per iPhone, so turn them on again on a new one.</li>
+      <li>Check the app or device saves to Apple Health. The ⓘ button in each section says what has to save there.</li>
+      <li>Check GreenEdge may read it: Health app › your picture › Apps › GreenEdge.</li>
+      <li>Give it time: most cards need a few rated days with data.</li>
+    </ol>
+  </section>
+
+  <section class="card" id="trackers">
+    <h2>Trackers</h2>
+    <p>Trackers are things you log on a day, each with its own options: Alcohol with Skipped it, Moderate and Too much,
+      say. Find them in Settings › Trackers and goals › Manage trackers, or from any day's panel.</p>
+    <ol>
+      <li>Tap + (New tracker), or Add from a template: Alcohol, Training, Sleep or Caffeine.</li>
+      <li>Give it a name, and choose whether to Pick one at most: on, one option a day, like how much you drank; off,
+        any number, like workouts.</li>
+      <li>Tap Add option for each option, with a title, a symbol, a colour and what it counts as: Good, Neutral or Not
+        great.</li>
+      <li>Tap Save.</li>
+    </ol>
+    <p>Good scores +1, neutral 0 and not great −1 in the tracker Score. The day's colour only changes if Rate days from
+      trackers is on.</p>
+
+    <h3 id="tracker-editing">Edit, archive and delete</h3>
+    <ul>
+      <li>Tap a tracker to edit it, and an option to edit that. Tap Edit on the list to reorder trackers; touch and
+        hold an option to reorder it.</li>
+      <li><strong>Archive</strong>: swipe right on a tracker, or tap Archive tracker. Archived trackers are hidden from
+        logging but keep their history. Swipe right to restore. Summary, Insights and Export for AI still show
+        them, marked (archived); the Health tab leaves them out. Options can be archived too.</li>
+      <li><strong>Delete</strong>: removes the tracker or option and everything logged with it; your days keep their colours and notes. It can't be undone, so
+        GreenEdge offers Archive instead. A tracker never logged can only be deleted.</li>
+      <li><strong>Move to another tracker</strong> moves an option, with its days.</li>
+    </ul>
+
+    <h3 id="rate-from-trackers">Rate days from trackers</h3>
+    <p>Settings › Trackers and goals › Rate days from trackers lets trackers colour a day for you. It's off until you
+      turn it on.</p>
+    <ul>
+      <li>Each time you log or remove an option, GreenEdge adds up the day: +1 for each good option, −1 for each not
+        great one. At +3 or more the day turns green; at −3 or less, red. You can change both numbers.</li>
+      <li>In between, trackers set no colour, and they never set yellow. A colour they set follows the total and
+        clears if it drops back.</li>
+      <li>Tap any colour yourself, even the same one, and the day is yours: trackers won't change it.</li>
+      <li>Turning this on, or changing the numbers, doesn't recolour past days until you next log on them. Turning it off leaves every day's colour as it is.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="goals">
+    <h2>Goals</h2>
+    <p>Settings › Trackers and goals › Goals sets a net score to aim for each week, month and year. Turn on Goals and set
+      each number; the first time, GreenEdge suggests numbers a little above your usual.</p>
+    <ul>
+      <li>Trackers don't count: only green days minus red days.</li>
+      <li>A period gets Goal hit or Goal missed once it's over, at least half its days are logged and at least one is
+        rated. A period that began before your first logged day gets neither.</li>
+      <li>Results show in the Calendar, Summary and Insights.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="reminders">
+    <h2>Reminders</h2>
+    <ul>
+      <li><strong>Daily reminder</strong>: Settings › Reminders › Daily reminder › Choose a time, then Set. Change time
+        and Turn off reminder are there too.</li>
+      <li>There's no reminder on a day you've already rated, and tapping one opens that day. A time between midnight
+        and 05:00 asks about the day that has just ended.</li>
+      <li><strong>Ask to rate from</strong> sets when today's panel comes up by itself if the day isn't rated: 17:00
+        unless you change it, and any time from 05:00.</li>
+    </ul>
+
+    <h3 id="reminder-missing">The reminder didn't arrive</h3>
+    <ul>
+      <li>Was the day already rated? Then there's no reminder.</li>
+      <li>Are notifications off for GreenEdge? The Daily reminder screen says so, with Open Settings to allow them.</li>
+      <li>New iPhone? The reminder is set on each iPhone separately.</li>
+      <li>Not opened GreenEdge for a few weeks? Reminders are lined up a few weeks ahead, so they stop until you open
+        it.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="display">
+    <h2>Display settings</h2>
+    <ul>
+      <li><strong>Week starts on</strong>: Saturday, Sunday or Monday, first set from your region.</li>
+      <li><strong>Appearance</strong>: Automatic, Light or Dark.</li>
+      <li><strong>Show streaks</strong>: green days in a row, on Calendar and in Insights.</li>
+      <li><strong>Count unrated days</strong>: as a fourth slice in the Summary and Insights percentages.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="health-settings">
+    <h2>Apple Health settings</h2>
+    <p>Settings › Apple Health › Data to read has a switch for each section. Each reads only this:</p>
+    <ul>
+      <li><strong>Weight</strong>: the first weigh-in each day. Weight goal sets which way shows in green.</li>
+      <li><strong>Sleep</strong>: time asleep (not in bed), counted to the morning you wake, without naps.</li>
+      <li><strong>Activity</strong>: each day's steps and exercise minutes.</li>
+      <li><strong>Heart</strong>: average resting heart rate and HRV on the day and the day after, beside how each day
+        went.</li>
+      <li><strong>Food</strong>: each day's calories eaten.</li>
+      <li><strong>Mindfulness</strong>: each day's mindful minutes.</li>
+      <li><strong>Body measurements</strong>: waist and body fat readings.</li>
+      <li><strong>Cycle</strong>: the days with a period logged.</li>
+    </ul>
+    <h3 id="health-reading">How reading works</h3>
+    <p>GreenEdge only reads: it never writes to Apple Health, and Health data isn't put in iCloud, backups or
+      spreadsheets. It stays on that iPhone unless you send it with Export for AI. Turning a switch off stops the
+      reading; to remove access entirely, use the Health app › your picture › Apps › GreenEdge. Data is read from the
+      day before your first day in GreenEdge (cycle from about two months before).</p>
+  </section>
+
+  <section class="card" id="sync">
+    <h2>Sync and iCloud</h2>
+    <p>Settings › Sync and data shows how sync is going. Your days and trackers sync by themselves through your
+      private iCloud to your other devices on the same Apple Account. If iCloud is unavailable, your data is saved on
+      this iPhone and syncs later; if iCloud storage is full, make space for sync to carry on. Checking iCloud… or
+      Waiting to sync with iCloud means it's on its way. If a day is changed on two devices before they sync, the
+      later change usually wins, and trackers logged on either are kept.</p>
+    <p>GreenEdge works fully without iCloud; your days just stay on the one iPhone. If you sign out of iCloud, or turn
+      it off for GreenEdge, your iPhone removes the days it synced. Nothing is deleted from iCloud, and they come back
+      when you sign in again with the same Apple Account.</p>
+    <p>Some settings sync too: week start, Count unrated days, Show streaks, Ask to rate from, goals, Rate days from
+      trackers and the weight goal. The daily reminder, appearance and Apple Health switches are set on each
+      iPhone.</p>
+
+    <h3 id="new-iphone">A new iPhone</h3>
+    <ol>
+      <li>Sign in with the same Apple Account and iCloud. Your days and trackers arrive by themselves. Without iCloud,
+        export a backup on the old iPhone and restore it on the new one.</li>
+      <li>If Premium isn't unlocked, tap Restore Purchases in Settings › GreenEdge Premium.</li>
+      <li>Set the daily reminder, appearance and Apple Health switches again.</li>
+    </ol>
+
+    <h3 id="apple-account">Changing Apple Account</h3>
+    <p>Before you change, export a backup (Settings › Sync and data › Your data › Export backup). Sign in with the new
+      Apple Account, then restore it with Restore from backup. Premium stays with the Apple Account you bought it
+      with.</p>
+  </section>
+
+  <section class="card" id="your-data">
+    <h2>Backups and spreadsheets</h2>
+    <p>Settings › Sync and data › Your data has:</p>
+    <ul>
+      <li><strong>Export backup (JSON)</strong>: every day, note and tracker, archived ones too. Not your settings or
+        Apple Health data.</li>
+      <li><strong>Export spreadsheet (CSV)</strong>: one row per day: date, rating (the colour), note and a column per
+        tracker. It can't be restored; keep a JSON backup for that.</li>
+      <li><strong>Restore from backup</strong>: pick a .json file from GreenEdge and tap Restore and merge. Nothing is
+        wiped: where a day, tracker or option is in both, the newest version wins, and restoring twice is safe. If it
+        says Restore paused, restore the same file again. If GreenEdge says iCloud is still downloading, wait until it's
+        finished. A backup from a newer GreenEdge needs the app updated
+        first.</li>
+    </ul>
+
+    <h3 id="delete-all">Delete all data</h3>
+    <p>This permanently deletes every rating, note and tracker from this iPhone and from iCloud on all your devices. It
+      can't be undone, so export a backup first if you might want your days back. Open GreenEdge on your other devices
+      first, then tap Delete all data, type <strong>delete my data</strong>, tap Delete everything and confirm with
+      Face ID, Touch ID or your passcode. The app then starts afresh with the welcome; your settings are kept. Keep GreenEdge installed until iCloud has caught up.</p>
+  </section>
+
+  <section class="card" id="export-ai">
+    <h2>Export for AI (Premium)</h2>
+    <p>Export for AI puts your days into one message for Claude, ChatGPT or another AI app, so you can ask what your
+      days say about you. Open it from Settings › Sync and data › Your data, or the sparkles button on Insights and
+      Health. You need at least one day logged.</p>
+    <p>It holds a request to sum up what your days are like, tell the story of the time and say what stands out,
+      without advice unless you ask and without diagnosing anything. Then come your totals, your trackers, the Apple
+      Health sections you've switched on, and a line for each day you logged, rated or not, with its colour (or
+      "unrated"), trackers, note and Health figures. Days with nothing logged are left out of the list but counted
+      as unrated in the totals.</p>
+    <p>Tap Share and pick your AI app, or Copy and paste it into a new chat. That app keeps a copy, under its own
+      privacy policy. GreenEdge doesn't send it anywhere itself.</p>
+  </section>
+
+  <section class="card" id="premium">
+    <h2>GreenEdge Premium</h2>
+    <p>Premium unlocks the Insights and Health tabs and Export for AI. See the plans from the lock on either tab, or
+      Settings › GreenEdge Premium.</p>
+
+    <h3 id="plans">Plans and the trial</h3>
+    <ul>
+      <li><strong>Monthly</strong>: renews each month. New subscribers get a month's trial.</li>
+      <li><strong>Yearly</strong>: renews each year, usually for less than twelve months of Monthly.</li>
+      <li><strong>Lifetime</strong>: one payment, and Premium stays unlocked on every device signed in to your Apple
+        Account.</li>
+    </ul>
+    <p>Prices show in your own currency before you buy. With a trial, nothing is charged until it ends. To avoid a
+      charge, cancel at least a day before a trial or period ends. If a purchase needs approval (Ask to Buy), Premium
+      unlocks once it's approved.</p>
+
+    <h3 id="restore-purchases">Restore Purchases and codes</h3>
+    <p>On a new iPhone or after reinstalling, tap Restore Purchases in Settings › GreenEdge Premium or on the plans,
+      signed in with the Apple Account you bought with. To use a code, tap Redeem a code there, then Enter Code. A
+      Lifetime code unlocks Premium for good. A code for time on Monthly or Yearly starts straight away (or at your next
+      renewal, if you already subscribe), then renews at the normal price unless you cancel.</p>
+
+    <h3 id="cancel">Cancelling Premium</h3>
+    <p>Apple handles subscriptions, so you cancel in your App Store account: Settings › GreenEdge Premium › Manage
+      subscription, or the App Store app › your picture › Subscriptions. Premium stays until the end of the time
+      you've paid for. After you cancel, GreenEdge shows the other plans once, and Keep Premium stays in Settings until
+      it ends. Subscribers can also Switch to Lifetime there; GreenEdge then asks you to cancel the
+      subscription, since buying Lifetime doesn't stop it. Refunds are handled by Apple at
+      <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+
+    <h3 id="premium-ends">When Premium ends</h3>
+    <p>Insights, Health and Export for AI lock again. Your days, notes, trackers and goals stay, and the rest of the
+      app works as before.</p>
+  </section>
+
+  <section class="card" id="devices">
+    <h2>iPad, Apple Watch and widgets</h2>
+    <p>GreenEdge is made for iPhone. There's no Android or iPad version, Apple Watch app or widget. An Apple Watch still helps:
+      what it saves to Apple Health, such as sleep, heart and exercise, shows in the Health tab.</p>
+  </section>
+
+  <section class="card" id="accessibility">
+    <h2>Accessibility</h2>
+    <ul>
+      <li><strong>VoiceOver</strong>: every screen works with it. A day reads as its date and its rating in words, and
+        charts read as a summary of what they show.</li>
+      <li><strong>Larger text</strong>: GreenEdge follows your text size, up to the largest accessibility size.</li>
+      <li><strong>Not just colour</strong>: a tick for green, a dash for yellow and a cross for red, always in the Week
+        view and the day's panel. Differentiate Without Colour adds them to Month, Year and All (at a week or a fortnight to a row).</li>
+      <li><strong>Contrast and motion</strong>: GreenEdge follows Increase Contrast, Bold Text, Reduce Transparency and
+        Reduce Motion.</li>
+    </ul>
+    <p>More on the <a href="accessibility.html">accessibility page</a>.</p>
+  </section>
+
+  <section class="card" id="privacy">
+    <h2>Privacy</h2>
+    <p>GreenEdge collects no data. Your days stay on your devices and in your own private iCloud, unless you export or
+      share them yourself. There are no accounts, no servers, no ads and no tracking. Read the full
+      <a href="privacy-policy.html">privacy policy</a>.</p>
+  </section>
+
+  <section class="card" id="help">
+    <h2>Getting help</h2>
+    <p>See the <a href="support.html">support page</a> for common questions, or email
+      <a href="mailto:greenedgeapp@gmail.com">greenedgeapp@gmail.com</a>. In the app, Settings › Help and about ›
+      Contact support starts the email for you, with the app version, iOS version and device filled in
+      (you can delete those lines). With no mail app set up, it shows the address to copy.</p>
+  </section>
+
+  </div>
+
+  <footer>
+    <a href="index.html">GreenEdge</a><a href="support.html">Support</a><a href="accessibility.html">Accessibility</a><a href="privacy-policy.html">Privacy Policy</a>
+    <span>© 2026 GreenEdge</span>
+  </footer>
+</main>
+<script>
+  document.getElementById('copy-guide').addEventListener('click', function () {
+    var button = this;
+    var intro = "You're being given the user guide for GreenEdge, an iPhone app for rating each day green, yellow or red. " +
+      "A GreenEdge user copied it from greenedge.day/guide and is about to ask you how to use the app. Answer like a " +
+      "friendly help desk: use only what's in this guide, keep answers short and point to where things are in the app " +
+      "(for example Settings › Reminders). If the guide doesn't cover something, say so rather than guess, and suggest " +
+      "emailing support at greenedgeapp@gmail.com. The guide follows.\n\n---\n\n";
+    var text = intro + document.getElementById('top').innerText + '\n\n' + document.getElementById('guide').innerText;
+    navigator.clipboard.writeText(text).then(function () { button.textContent = 'Copied'; });
+  });
+</script>
+</body>
+</html>
