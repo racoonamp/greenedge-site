@@ -335,5 +335,16 @@
     <span>© 2026 GreenEdge</span>
   </footer>
 </main>
+<script>
+  // Our own ads link here with ?ct=<ad name>. Passing it on to the App Store button lets Apple count downloads per ad,
+  // as totals only. Nothing is stored and no one is identified.
+  (function () {
+    var ct = new URLSearchParams(location.search).get("ct");
+    if (!/^[a-z0-9-]{1,40}$/.test(ct || "")) return;
+    document.querySelectorAll('a[href="https://apps.apple.com/app/id6828074348"]').forEach(function (a) {
+      a.href = "https://apps.apple.com/app/apple-store/id6828074348?pt=129663619&ct=" + ct + "&mt=8";
+    });
+  })();
+</script>
 </body>
 </html>
